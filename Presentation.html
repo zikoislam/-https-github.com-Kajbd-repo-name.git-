@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KaajBD — Investor & Partner Pitch Deck</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #090d16;
+      --card-bg: #131b2e;
+      --card-border: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Progress Bar */
+    .progress-bar-container {
+      width: 100%;
+      height: 5px;
+      background: #1e293b;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Header Nav */
+    header {
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .brand span {
+      background: #0284c7;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .slide-indicator {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Slide Deck Container */
+    .deck-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 40px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(40px);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    /* Typography & Components */
+    .slide-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      background: rgba(2, 132, 199, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 60%, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      color: #f1f5f9;
+    }
+
+    p.subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 800px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      width: 100%;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .card-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Highlight Pill */
+    .highlight-pill {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    /* Table Styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      background: rgba(2, 132, 199, 0.2);
+      color: #38bdf8;
+      font-weight: 700;
+      border-bottom: 1px solid var(--card-border);
+    }
+    tr:not(:last-child) td {
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    /* Step flow */
+    .step-flow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .step-box {
+      flex: 1;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .step-number {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .step-arrow {
+      font-size: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    /* Bottom Control Bar */
+    footer {
+      padding: 16px 32px;
+      border-top: 1px solid var(--card-border);
+      background: rgba(9, 13, 22, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+    }
+    button.btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    button.btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+    button.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+    .keyboard-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .keyboard-hint kbd {
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      🛠️ KaajBD <span>Pitch Deck</span>
+    </div>
+    <div class="slide-indicator" id="slideIndicator">Slide 1 of 15</div>
+  </header>
+
+  <!-- Deck Container -->
+  <main class="deck-container">
+
+    <!-- Slide 1: Title -->
+    <section class="slide active" data-title="Title">
+      <div class="slide-badge">Startup Investor Presentation</div>
+      <h1>KaajBD (কাজবিডি)</h1>
+      <p class="subtitle">Connecting Homes with Verified Hands — On Demand. The Pure Aggregator Marketplace for Every Household & Local Trade in Bangladesh.</p>
+      <div style="display:flex; gap:16px; margin-top:16px;">
+        <div class="highlight-pill">✓ 100% Free for Customers</div>
+        <div class="highlight-pill">✓ Pure Uber-Style Aggregator</div>
+        <div class="highlight-pill">✓ 3-Tier Security Vetting</div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Problem -->
+    <section class="slide" data-title="Problem">
+      <div class="slide-badge">The Core Problem</div>
+      <h2>A Fragmented, Low-Trust $Multi-Billion Sector</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🏠</div>
+          <div class="card-title">Customer Friction</div>
+          <div class="card-text">Finding reliable technicians during emergencies (water leaks, blackout) is slow, stressful, and dependent on unverified word-of-mouth.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">👷</div>
+          <div class="card-title">Worker Underemployment</div>
+          <div class="card-text">Skilled technicians sit idle on street corners or wait at hardware stores. No predictable pipeline of customer leads.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⛓️</div>
+          <div class="card-title">Legacy Limitations</div>
+          <div class="card-text">Existing apps (Sheba) use rigid corporate menus, fixed pricing, and focus only on high-end Dhaka zones, ignoring open trades.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Solution -->
+    <section class="slide" data-title="Solution">
+      <div class="slide-badge">Our Solution</div>
+      <h2>Asset-Light, Open & 100% Free for Consumers</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Zero Customer Fees</div>
+          <div class="card-text">Inspired by Thumbtack: Customers never pay platform fees. Frictionless adoption drives rapid viral growth.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📂</div>
+          <div class="card-title">Open Dynamic Skill Engine</div>
+          <div class="card-text">Workers register in their own natural words. AI & Admins categorize dynamically without code changes.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <div class="card-title">3-Tier Trust Armor</div>
+          <div class="card-text">NID front/back + Birth Certificate + Mandatory Live Selfie ensure complete peace of mind inside private homes.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Market Opportunity -->
+    <section class="slide" data-title="Market">
+      <div class="slide-badge">Market Opportunity</div>
+      <h2>The Urban Bangladesh Digital Surge</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🏙️</div>
+          <div class="card-title">20M+ Megacity Population</div>
+          <div class="card-text">Massive cluster density in Greater Dhaka, with expanding demand across Chittagong, Sylhet, and Rajshahi.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <div class="card-title">Digital Payment Maturity</div>
+          <div class="card-text">Over 130M mobile subscriptions and ubiquitous bKash/Nagad adoption make digital escrow and settlements effortless.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <div class="card-title">85%+ Offline Market</div>
+          <div class="card-text">The domestic maintenance sector is virtually untouched by open aggregators. Huge first-mover advantage.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Product Ecosystem -->
+    <section class="slide" data-title="Product">
+      <div class="slide-badge">Platform Architecture</div>
+      <h2>Three Seamlessly Connected Modules</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <div class="card-title">Customer App (Flutter)</div>
+          <div class="card-text">Instant OTP login, simple task posting, urgency badge, in-app masked calling, live GPS tracking, and release OTP.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">👷</div>
+          <div class="card-title">Worker App (Flutter)</div>
+          <div class="card-text">Voice-enabled address prompts, 3km radius alerts, flexible bidding, digital earnings wallet with negative balance guard.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🖥️</div>
+          <div class="card-title">Admin Dashboard (React)</div>
+          <div class="card-text">Document verification desk, dynamic category builder, live commission ledger, and instant dispute resolution room.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: How It Works -->
+    <section class="slide" data-title="Workflow">
+      <div class="slide-badge">4-Step Experience</div>
+      <h2>Simple, Safe & Accountable Workflow</h2>
+      <div class="step-flow">
+        <div class="step-box">
+          <div class="step-number">1</div>
+          <div class="card-title">Post Task</div>
+          <div class="card-text">Customer posts task with photo & optional urgency badge in 10s.</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">
+          <div class="step-number">2</div>
+          <div class="card-title">Match & Bid</div>
+          <div class="card-text">Nearby verified workers submit bids or accept fixed pricing.</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">
+          <div class="step-number">3</div>
+          <div class="card-title">Masked Call</div>
+          <div class="card-text">Private numbers masked (Uber style); live travel tracking.</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-box">
+          <div class="step-number">4</div>
+          <div class="card-title">OTP & Settle</div>
+          <div class="card-text">Photo proof uploaded; release OTP entered; 10% commission settled.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Trust & Safety -->
+    <section class="slide" data-title="Trust & Safety">
+      <div class="slide-badge">Safety First</div>
+      <h2>Uncompromising 3-Tier Security Protocol</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🪪</div>
+          <div class="card-title">Government IDs</div>
+          <div class="card-text">Front & back NID OCR scan coupled with official Birth Registration Certificate cross-verification.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤳</div>
+          <div class="card-title">Live Camera Selfie</div>
+          <div class="card-text">Strictly in-app camera capture (gallery upload blocked) matched against NID photo to eliminate fake profiles.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🚨</div>
+          <div class="card-title">In-App SOS Panic Button</div>
+          <div class="card-text">Direct connection to emergency helpline with instant transmission of worker ID and live GPS coordinates.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8: Business Model -->
+    <section class="slide" data-title="Monetization">
+      <div class="slide-badge">Unit Economics</div>
+      <h2>Predictable Supply-Side Monetization</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Per-Job Commission Breakdown</div>
+          <table style="margin-top:10px;">
+            <tr><td>Standard Electrical Repair:</td><td><strong>500 BDT</strong></td></tr>
+            <tr><td>Customer Pays:</td><td><strong>500 BDT (Zero fee)</strong></td></tr>
+            <tr><td>KaajBD Commission (10%):</td><td><strong>50 BDT</strong></td></tr>
+            <tr><td>Worker Net Earning:</td><td><strong>450 BDT</strong></td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">Additional Revenue Streams</div>
+          <p class="card-text">🔴 <strong>Urgent Surge Margin:</strong> 12–15% commission on 1-hour emergency dispatches.</p>
+          <p class="card-text">⭐ <strong>Featured Listing:</strong> 300–700 BDT/month for worker search top-ranking.</p>
+          <p class="card-text">💎 <strong>VIP Subscription:</strong> 200 BDT/month for commercial offices & apartment managers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9: Global Benchmarks -->
+    <section class="slide" data-title="Benchmarks">
+      <div class="slide-badge">Global Proof Points</div>
+      <h2>Proven Global Models Adapted for Bangladesh</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Market & Valuation</th>
+            <th>Key Principle Adopted by KaajBD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Thumbtack</strong></td>
+            <td>USA ($3.2B)</td>
+            <td>100% Free for consumers — workers monetize through won leads & commission.</td>
+          </tr>
+          <tr>
+            <td><strong>TaskRabbit</strong></td>
+            <td>USA / IKEA ($1B+)</td>
+            <td>Closed-loop platform with masked calling (no direct phone leaks).</td>
+          </tr>
+          <tr>
+            <td><strong>Urban Company</strong></td>
+            <td>India ($2.8B)</td>
+            <td>Standardized partner onboarding & multi-tier identity checks.</td>
+          </tr>
+          <tr>
+            <td><strong>Airtasker</strong></td>
+            <td>Australia (Public)</td>
+            <td>Flexible task bidding allowing organic market price discovery.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Slide 10: Exclusive Innovations -->
+    <section class="slide" data-title="Innovations">
+      <div class="slide-badge">Unfair Advantage</div>
+      <h2>Five Exclusive Growth Features</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">🔴 Urgency Badge</div>
+          <div class="card-text">Siren alerts for rapid dispatch under 30 minutes with premium commission.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎥 30s Video Bio</div>
+          <div class="card-text">Workers record a genuine self-introduction, drastically increasing homeowner trust.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">📸 Before/After Proof</div>
+          <div class="card-text">Mandatory job completion photos eliminate disputes and build worker portfolios.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">👥 Group Bookings</div>
+          <div class="card-text">Apartment residents book AC or tank cleaning together for instant volume discounts.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">💎 VIP Building Pass</div>
+          <div class="card-text">Consolidated billing and dedicated priority matching for residential committees.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11: Barrier Defense -->
+    <section class="slide" data-title="Barriers">
+      <div class="slide-badge">Risk Mitigation</div>
+      <h2>Defending Against Operational Barriers</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Anti-Bypass Protection</div>
+          <div class="card-text">Masked VoIP numbers ensure real phone numbers never leak. 5,000 BDT in-app damage warranty incentivizes keeping bookings inside the platform.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Cash Leakage & SIM Swaps</div>
+          <div class="card-text">Strict 1-NID-1-Account database constraint. SIM changes cannot unlock past due negative balances. 10% bKash promo drives 60%+ digital transactions.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Worker Illiteracy</div>
+          <div class="card-text">Clear voice prompts ("শুনুন") read addresses out loud. Bold color-coded action buttons eliminate dependency on reading ability.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Quality & Scope Disputes</div>
+          <div class="card-text">In-app revised quotation approval mandatory before extra work starts. 24-hour review buffer protects both parties.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 12: Go-To-Market -->
+    <section class="slide" data-title="GTM">
+      <div class="slide-badge">Go-To-Market</div>
+      <h2>Hyper-Local Cluster Rollout (Mirpur First)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">1. Supply Bootcamps</div>
+          <div class="card-text">Physically onboard 100 technicians at local hardware hubs (Mirpur-1/10) before launching consumer marketing.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏢</div>
+          <div class="card-title">2. Society Activations</div>
+          <div class="card-text">Partner with apartment building committees and gatekeepers with zero-commission pilot promotions.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔄</div>
+          <div class="card-title">3. Viral Referral Loops</div>
+          <div class="card-text">50 BDT credit for both referrer and neighbor on first completed service call.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 13: Financial Projections -->
+    <section class="slide" data-title="Roadmap">
+      <div class="slide-badge">Scalable Roadmap</div>
+      <h2>Phased Growth Milestones</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Timeline</th>
+            <th>Geography & Focus</th>
+            <th>Target Metrics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phase 1: Pilot</strong></td>
+            <td>Month 1–3</td>
+            <td>Mirpur Sub-District (Electrical & Plumbing)</td>
+            <td>100 Workers | 500 Clients | Concept Proof</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2: Scale</strong></td>
+            <td>Month 4–6</td>
+            <td>4 High-Density Dhaka Zones (Open Trades)</td>
+            <td>500 Workers | 3,000 Clients | Full Features</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3: Metro</strong></td>
+            <td>Month 7–12</td>
+            <td>Full Dhaka Division (VIP Pass + Video)</td>
+            <td>2,000 Workers | 15,000 Clients | Cash Flow +</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 4: National</strong></td>
+            <td>Year 2+</td>
+            <td>Chittagong, Sylhet, Rajshahi</td>
+            <td>10,000+ Workers | National Dominance</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Slide 14: Use of Funds -->
+    <section class="slide" data-title="Investment">
+      <div class="slide-badge">Investment & Budget</div>
+      <h2>Initial Seed Budget (1.5L – 2.5L BDT)</h2>
+      <div class="grid-4">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2rem; font-weight:800; color:#38bdf8;">45%</div>
+          <div class="card-title">Development</div>
+          <div class="card-text">Flutter Apps + Laravel/Node Backend + Admin Desk</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2rem; font-weight:800; color:#34d399;">25%</div>
+          <div class="card-title">Ground KYC</div>
+          <div class="card-text">Hardware store onboarding, NID verification pipeline</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2rem; font-weight:800; color:#f59e0b;">15%</div>
+          <div class="card-title">Cloud & Gateways</div>
+          <div class="card-text">DigitalOcean server, SSL Wireless SMS, bKash API</div>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2rem; font-weight:800; color:#a855f7;">15%</div>
+          <div class="card-title">Hyper-Local GTM</div>
+          <div class="card-text">Building gate drops & community referral rewards</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 15: Vision & Call To Action -->
+    <section class="slide" data-title="Vision">
+      <div class="slide-badge">Join The Journey</div>
+      <h1>Elevating Blue-Collar Labor in Bangladesh</h1>
+      <p class="subtitle">KaajBD turns informal unverified odd-jobs into a secure, dignified, on-demand digital micro-economy.</p>
+      <div style="margin-top:20px; display:flex; gap:16px;">
+        <button class="btn btn-primary" onclick="goToSlide(0)">Restart Presentation</button>
+        <button class="btn" onclick="window.print()">Export to PDF / Print</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Navigation -->
+  <footer>
+    <div class="keyboard-hint">
+      Use <kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd> to navigate slides
+    </div>
+    <div class="controls">
+      <button class="btn" id="prevBtn" onclick="prevSlide()">← Previous</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextSlide()">Next →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const progressBar = document.getElementById('progressBar');
+    const slideIndicator = document.getElementById('slideIndicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentSlide = 0;
+
+    function updateSlide() {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === currentSlide);
+      });
+
+      const progress = ((currentSlide + 1) / slides.length) * 100;
+      progressBar.style.width = progress + '%';
+      slideIndicator.textContent = `Slide ${currentSlide + 1} of ${slides.length} — ${slides[currentSlide].getAttribute('data-title')}`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.textContent = currentSlide === slides.length - 1 ? 'Finish' : 'Next →';
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlide();
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    updateSlide();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+- Prefers Bangla (Bangla script) responses, mixing English technical terms where natural. Confidence: 0.85

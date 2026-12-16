@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.courierRetryQueue = exports.mfsReconciliationQueue = exports.webhookIngestionQueue = exports.qdrantSyncQueue = void 0;
+const bullmq_1 = require("bullmq");
+const env_1 = require("./env");
+const connection = { url: env_1.env.REDIS_URL };
+exports.qdrantSyncQueue = new bullmq_1.Queue("qdrant-sync", { connection });
+exports.webhookIngestionQueue = new bullmq_1.Queue("webhook-ingestion", { connection });
+exports.mfsReconciliationQueue = new bullmq_1.Queue("mfs-reconciliation", { connection });
+exports.courierRetryQueue = new bullmq_1.Queue("courier-retry", { connection });

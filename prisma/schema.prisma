@@ -1,0 +1,239 @@
+// KaajBD — Prisma Schema (PostgreSQL + PostGIS)
+// Derived from PRD.md & Phase5_Database.md
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  customer
+  worker
+  admin
+}
+
+enum VerifyStatus {
+  pending
+  approved
+  rejected
+}
+
+enum JobUrgency {
+  normal
+  urgent
+}
+
+enum JobStatus {
+  open
+  bidding
+  assigned
+  in_progress
+  completed
+  disputed
+  cancelled
+}
+
+enum TrxType {
+  job_earning
+  commission_deduction
+  recharge_bkash
+  recharge_nagad
+  card_payment
+  withdrawal
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  phone        String   @unique @db.VarChar(20)
+  fullName     String   @map("full_name") @db.VarChar(120)
+  role         UserRole @default(customer)
+  isVip        Boolean  @default(false) @map("is_vip")
+  warningCount Int      @default(0) @map("warning_count")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  workerProfile        WorkerProfile?
+  shopProfile          ShopProfile?
+  wallet               Wallet?
+  customerJobs         Job[]                @relation("CustomerJobs")
+  assignedJobs         Job[]                @relation("AssignedWorkerJobs")
+  bids                 JobBid[]
+  verifications        WorkerVerification[] @relation("WorkerVerifications")
+  reviewedVerifications WorkerVerification[] @relation("AdminReviews")
+  walletTransactions   WalletTransaction[]
+  sosAlerts            SosAlert[]
+
+  @@map("users")
+}
+
+model WorkerProfile {
+  userId             String       @id @map("user_id") @db.Uuid
+  bioText            String       @map("bio_text") @db.Text
+  baseRateBdt        Int          @map("base_rate_bdt")
+  serviceRadiusKm    Int          @default(5) @map("service_radius_km")
+  lat                Float
+  lng                Float
+  verificationStatus VerifyStatus @default(pending) @map("verification_status")
+  ratingAvg          Decimal      @default(5.00) @map("rating_avg") @db.Decimal(3, 2)
+  totalJobsDone      Int          @default(0) @map("total_jobs_done")
+  isOnline           Boolean      @default(true) @map("is_online")
+  shopId             String?      @map("shop_id") @db.Uuid
+
+  user   User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shop   ShopProfile?  @relation(fields: [shopId], references: [id])
+  skills WorkerSkill[]
+
+  @@map("worker_profiles")
+}
+
+model ShopProfile {
+  id              String   @id @default(uuid()) @db.Uuid
+  ownerId         String   @unique @map("owner_id") @db.Uuid
+  shopName        String   @map("shop_name") @db.VarChar(160)
+  serviceCategory String   @map("service_category") @db.VarChar(100)
+  tradeLicense    String   @map("trade_license") @db.VarChar(100)
+  nidNumber       String   @map("nid_number") @db.VarChar(30)
+  address         String   @db.Text
+  openTime        String   @default("09:00") @map("open_time") @db.VarChar(20)
+  closeTime       String   @default("21:00") @map("close_time") @db.VarChar(20)
+  lat             Float
+  lng             Float
+  isVerified      Boolean  @default(false) @map("is_verified")
+  ratingAvg       Decimal  @default(5.00) @map("rating_avg") @db.Decimal(3, 2)
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  owner   User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  workers WorkerProfile[]
+
+  @@map("shop_profiles")
+}
+
+model WorkerVerification {
+  id              String   @id @default(uuid()) @db.Uuid
+  workerId        String   @map("worker_id") @db.Uuid
+  nidNumber       String   @map("nid_number") @db.VarChar(30)
+  nidFrontUrl     String   @map("nid_front_url") @db.Text
+  nidBackUrl      String   @map("nid_back_url") @db.Text
+  birthCertUrl    String   @map("birth_cert_url") @db.Text
+  liveSelfieUrl   String   @map("live_selfie_url") @db.Text
+  guarantorInfo   Json     @map("guarantor_info")
+  reviewedBy      String?  @map("reviewed_by") @db.Uuid
+  rejectionReason String?  @map("rejection_reason") @db.Text
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  worker   User  @relation("WorkerVerifications", fields: [workerId], references: [id], onDelete: Cascade)
+  reviewer User? @relation("AdminReviews", fields: [reviewedBy], references: [id])
+
+  @@map("worker_verifications")
+}
+
+model Category {
+  id       String        @id @default(uuid()) @db.Uuid
+  nameEn   String        @map("name_en") @db.VarChar(100)
+  nameBn   String        @map("name_bn") @db.VarChar(100)
+  slug     String        @unique @db.VarChar(100)
+  isActive Boolean       @default(true) @map("is_active")
+  skills   WorkerSkill[]
+
+  @@map("categories")
+}
+
+model WorkerSkill {
+  workerId       String   @map("worker_id") @db.Uuid
+  categoryId     String   @map("category_id") @db.Uuid
+  customKeywords String[] @default([]) @map("custom_keywords")
+
+  worker   WorkerProfile @relation(fields: [workerId], references: [userId], onDelete: Cascade)
+  category Category      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([workerId, categoryId])
+  @@map("worker_skills")
+}
+
+model Job {
+  id               String     @id @default(uuid()) @db.Uuid
+  customerId       String     @map("customer_id") @db.Uuid
+  assignedWorkerId String?    @map("assigned_worker_id") @db.Uuid
+  title            String     @db.VarChar(200)
+  description      String     @db.Text
+  urgency          JobUrgency @default(normal)
+  lat              Float
+  lng              Float
+  agreedPriceBdt   Int?       @map("agreed_price_bdt")
+  status           JobStatus  @default(open)
+  beforePhotos     String[]   @default([]) @map("before_photos")
+  afterPhotos      String[]   @default([]) @map("after_photos")
+  releaseOtp       String     @map("release_otp") @db.VarChar(4)
+  createdAt        DateTime   @default(now()) @map("created_at")
+
+  customer       User                @relation("CustomerJobs", fields: [customerId], references: [id])
+  assignedWorker User?               @relation("AssignedWorkerJobs", fields: [assignedWorkerId], references: [id])
+  bids           JobBid[]
+  transactions   WalletTransaction[]
+  sosAlerts      SosAlert[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@map("jobs")
+}
+
+model JobBid {
+  id           String   @id @default(uuid()) @db.Uuid
+  jobId        String   @map("job_id") @db.Uuid
+  workerId     String   @map("worker_id") @db.Uuid
+  bidAmountBdt Int      @map("bid_amount_bdt")
+  note         String?  @db.Text
+  status       String   @default("pending") @db.VarChar(20)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  job    Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  worker User @relation(fields: [workerId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, workerId])
+  @@map("job_bids")
+}
+
+model Wallet {
+  workerId   String   @id @map("worker_id") @db.Uuid
+  balanceBdt Int      @default(0) @map("balance_bdt")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  worker User @relation(fields: [workerId], references: [id], onDelete: Cascade)
+
+  @@map("wallets")
+}
+
+model WalletTransaction {
+  id            String   @id @default(uuid()) @db.Uuid
+  workerId      String   @map("worker_id") @db.Uuid
+  jobId         String?  @map("job_id") @db.Uuid
+  type          TrxType
+  amountBdt     Int      @map("amount_bdt")
+  externalTrxId String?  @unique @map("external_trx_id") @db.VarChar(100)
+  status        String   @default("completed") @db.VarChar(20)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  worker User @relation(fields: [workerId], references: [id])
+  job    Job? @relation(fields: [jobId], references: [id])
+
+  @@index([workerId, createdAt(sort: Desc)])
+  @@map("wallet_transactions")
+}
+
+model SosAlert {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  jobId     String?  @map("job_id") @db.Uuid
+  lat       Float
+  lng       Float
+  status    String   @default("active") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+  job  Job? @relation(fields: [jobId], references: [id])
+
+  @@map("sos_alerts")
+}
