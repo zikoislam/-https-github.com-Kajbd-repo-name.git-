@@ -171,7 +171,7 @@ export default function RegisterPage() {
         {/* Header */}
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
-            {isEn ? "KaajBD Registration" : "KaajBD রেজিস্ট্রেশন"}
+            {isEn ? "Fixora Registration" : "ফিক্সওরা রেজিস্ট্রেশন"}
           </h1>
           <p className="mt-2 text-sm text-slate-600">
             {isEn ? "Secure & verified onboarding per PRD" : "PRD অনুযায়ী নিরাপদ ও যাচাইকৃত অনবোর্ডিং প্রক্রিয়া"}

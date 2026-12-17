@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { clearAuthSession, getAuthUser } from "@/lib/api-client";
 import { useLang } from "@/lib/use-lang";
-import { Briefcase, Globe, Home, LogOut, ShieldCheck, User, UserPlus, Wrench } from "lucide-react";
+import { Briefcase, Globe, Home, LogOut, ShieldCheck, User, UserPlus } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -35,19 +35,21 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-sm transition group-hover:scale-105">
-            <Wrench className="h-5 w-5 text-emerald-400" />
-          </div>
+          <img
+            src="/icon.svg"
+            alt="Fixora Logo"
+            className="h-10 w-10 rounded-xl shadow-sm transition group-hover:scale-105"
+          />
           <div className="flex flex-col">
             <span className="text-lg font-extrabold leading-none tracking-tight text-slate-900">
               {lang === "bn" ? (
-                <>কাজ<span className="text-emerald-600">বিডি</span></>
+                <>ফিক্স<span className="text-emerald-600">ওরা</span></>
               ) : (
-                <>Kaaj<span className="text-emerald-600">BD</span></>
+                <>Fix<span className="text-emerald-600">ora</span></>
               )}
             </span>
             <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-              {lang === "bn" ? "ভেরিফায়েড প্রো" : "Verified Pros"}
+              {lang === "bn" ? "ভেরিফায়েড প্রো" : "Trusted Hands"}
             </span>
           </div>
         </Link>

@@ -132,7 +132,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-full lg:block lg:w-[48%]">
           <img
             src="/hero-pro.jpg"
-            alt="KaajBD Verified Professional"
+            alt="Fixora Verified Professional"
             className="h-full w-full object-cover object-top"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-950/65 to-slate-950" />
@@ -162,11 +162,22 @@ export default function HomePage() {
                   ? "Verified, skilled professionals ready to serve at your doorstep."
                   : "দক্ষ ও ভেরিফায়েড প্রফেশনালরা আপনার দোরগোড়ায় সেবা দিতে প্রস্তুত।"}
               </p>
-              <p className="mt-1.5 text-sm text-slate-400">
-                {isEn
-                  ? "No fixed menu — describe what you need in Bangla or English and connect directly with verified workers within 3–5 km."
-                  : "কোনো ফিক্সড মেনু নয় — বাংলা বা ইংরেজিতে আপনার প্রয়োজন লিখুন, ৩–৫ কি.মি. এলাকার ভেরিফাইড কর্মীদের সাথে সরাসরি যুক্ত হোন।"}
-              </p>
+              <div className="mt-3 inline-flex items-start gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3.5 py-2.5 text-sm font-medium text-emerald-100 shadow-sm">
+                <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+                <p>
+                  {isEn ? (
+                    <>
+                      <span className="font-bold text-emerald-300">No fixed menu</span> — describe what you need in Bangla or English and connect directly with verified workers within{" "}
+                      <span className="font-bold text-amber-300">3–5 km</span>.
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-bold text-emerald-300">কোনো ফিক্সড মেনু নয়</span> — বাংলা বা ইংরেজিতে আপনার প্রয়োজন লিখুন,{" "}
+                      <span className="font-bold text-amber-300">৩–৫ কি.মি.</span> এলাকার ভেরিফাইড কর্মীদের সাথে সরাসরি যুক্ত হোন।
+                    </>
+                  )}
+                </p>
+              </div>
 
               {/* Search Bar */}
               <form
@@ -208,64 +219,25 @@ export default function HomePage() {
                   </button>
                 </div>
 
-                {/* Where do you need a service? City Dropdown + Typeable Input */}
-                <div className="flex flex-col gap-1.5 pt-1 sm:flex-row sm:items-center sm:justify-between">
-                  <label htmlFor="city-input" className="text-xs font-bold text-slate-700">
-                    📍 {isEn ? "Where do you need a service?" : "কোন এলাকায় সার্ভিস প্রয়োজন?"}
-                  </label>
-                  <div className="w-full sm:w-64">
-                    <input
-                      id="city-input"
-                      list="bd-cities"
-                      placeholder={isEn ? "Select or type your city/area" : "শহর বা এলাকা নির্বাচন করুন"}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        const coords: Record<string, [number, number]> = {
-                          "Dhaka — Mirpur (মিরপুর)": [23.8069, 90.3654],
-                          "Dhaka — Uttara (উত্তরা)": [23.8759, 90.3795],
-                          "Dhaka — Dhanmondi (ধানমন্ডি)": [23.7461, 90.3742],
-                          "Dhaka — Gulshan / Banani (গুলশান/বনানী)": [23.7925, 90.4078],
-                          "Dhaka — Mohammadpur (মোহাম্মদপুর)": [23.7662, 90.3589],
-                          "Chattogram (চট্টগ্রাম)": [22.3569, 91.7832],
-                          "Sylhet (সিলেট)": [24.8949, 91.8687],
-                          "Rajshahi (রাজশাহী)": [24.3745, 88.6042],
-                          "Khulna (খুলনা)": [22.8456, 89.5403],
-                        };
-                        if (coords[val]) {
-                          setLat(coords[val][0]);
-                          setLng(coords[val][1]);
-                        }
-                      }}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:outline-none"
-                    />
-                    <datalist id="bd-cities">
-                      <option value="Dhaka — Mirpur (মিরপুর)" />
-                      <option value="Dhaka — Uttara (উত্তরা)" />
-                      <option value="Dhaka — Dhanmondi (ধানমন্ডি)" />
-                      <option value="Dhaka — Gulshan / Banani (গুলশান/বনানী)" />
-                      <option value="Dhaka — Mohammadpur (মোহাম্মদপুর)" />
-                      <option value="Chattogram (চট্টগ্রাম)" />
-                      <option value="Sylhet (সিলেট)" />
-                      <option value="Rajshahi (রাজশাহী)" />
-                      <option value="Khulna (খুলনা)" />
-                    </datalist>
-                  </div>
+                <div className="pt-1">
+                  <p className="mb-1.5 text-xs font-bold text-slate-700">
+                    📍 {isEn ? "Select Country & Service Location" : "দেশ ও সার্ভিসের লোকেশন নির্বাচন করুন"}
+                  </p>
+                  <LocationPicker
+                    lat={lat}
+                    lng={lng}
+                    onChange={(newLat, newLng) => {
+                      setLat(newLat);
+                      setLng(newLng);
+                    }}
+                  />
                 </div>
-
-                <LocationPicker
-                  lat={lat}
-                  lng={lng}
-                  onChange={(newLat, newLng) => {
-                    setLat(newLat);
-                    setLng(newLng);
-                  }}
-                />
               </form>
 
               {/* Structured Category Tile Grid */}
               <div className="mt-7">
                 <p className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
-                  জনপ্রিয় সার্ভিসসমূহ
+                  {isEn ? "Popular Services" : "জনপ্রিয় সার্ভিসসমূহ"}
                 </p>
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {QUICK_CATEGORIES.map((cat) => {
@@ -317,7 +289,7 @@ export default function HomePage() {
 
               <div className="rounded-3xl border border-slate-200 bg-slate-900 p-6 text-white shadow-lg">
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                  {isEn ? "KaajBD Safety Promise" : "KaajBD নিরাপত্তা প্রতিশ্রুতি"}
+                  {isEn ? "Fixora Safety Promise" : "Fixora নিরাপত্তা প্রতিশ্রুতি"}
                 </p>
                 <h2 className="mt-2 text-2xl font-bold">
                   {isEn ? "3-Tier Identity Verified Workers" : "৩-স্তরের পরিচয় যাচাইকৃত কর্মী"}

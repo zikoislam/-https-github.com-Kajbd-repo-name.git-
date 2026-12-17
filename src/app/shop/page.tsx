@@ -106,7 +106,7 @@ export default function ShopDashboardPage() {
             <Building2 className="h-6 w-6 text-emerald-400" />
             <div>
               <h1 className="text-lg font-bold">
-                {isEn ? "KaajBD Shop & Service Center" : "কাজবিডি দোকান ও সার্ভিস সেন্টার"}
+                {isEn ? "Fixora Shop & Service Center" : "ফিক্সওরা দোকান ও সার্ভিস সেন্টার"}
               </h1>
               <p className="text-xs text-slate-400">
                 {isEn

@@ -14,7 +14,7 @@ export default function B2BPortalPage() {
           <div className="flex items-center gap-2">
             <Building2 className="w-6 h-6 text-emerald-600" />
             <h1 className="text-xl font-bold">
-              {isEn ? "KaajBD Corporate & B2B Portal" : "কাজবিডি কর্পোরেট ও B2B পোর্টাল"}
+              {isEn ? "Fixora Corporate & B2B Portal" : "ফিক্সওরা কর্পোরেট ও B2B পোর্টাল"}
             </h1>
           </div>
           <button className="bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">

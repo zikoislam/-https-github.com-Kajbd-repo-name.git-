@@ -1,0 +1,6 @@
+<svg width="180" height="44" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect y="2" width="40" height="40" rx="11" fill="#0F172A"/>
+  <path d="M13 13H28M13 13V31M13 22H23" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 26L26 29L31 23" stroke="#34D399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="29" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#0F172A">Fix<tspan fill="#10B981">ora</tspan></text>
+</svg>

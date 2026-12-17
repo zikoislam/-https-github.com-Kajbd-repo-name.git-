@@ -19,7 +19,7 @@ export default function WorkerAppPage() {
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
       <header className="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-bold">{isEn ? "KaajBD Worker" : "কাজবিডি ওয়ার্কার"}</h1>
+          <h1 className="text-lg font-bold">{isEn ? "Fixora Worker" : "ফিক্সওরা ওয়ার্কার"}</h1>
           <p className="text-xs text-slate-400">
             {isEn ? "Verified Partner • Quality Score 4.9" : "ভেরিফায়েড পার্টনার • কোয়ালিটি স্কোর ৪.৯"}
           </p>

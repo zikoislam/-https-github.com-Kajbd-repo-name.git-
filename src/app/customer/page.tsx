@@ -57,7 +57,7 @@ export default function CustomerAppPage() {
       <header className="bg-white border-b border-slate-200 sticky top-0 z-20 px-4 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-bold text-slate-900">
-            {isEn ? "KaajBD Customer" : "কাজবিডি কাস্টমার"}
+            {isEn ? "Fixora Customer" : "ফিক্সওরা কাস্টমার"}
           </h1>
           <p className="text-xs text-slate-500 flex items-center gap-1">
             <MapPin className="w-3 h-3 text-emerald-600" />{" "}

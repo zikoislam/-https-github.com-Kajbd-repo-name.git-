@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
           </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight">
-              {isEn ? "KaajBD Admin Portal" : "কাজবিডি অ্যাডমিন পোর্টাল"}
+              {isEn ? "Fixora Admin Portal" : "ফিক্সওরা অ্যাডমিন পোর্টাল"}
             </h1>
             <p className="text-xs text-slate-400">
               {isEn ? "Isolated Security-Hardened Login" : "নিরাপদ অ্যাডমিন লগইন"}
@@ -89,7 +89,7 @@ export default function AdminLoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@kaajbd.com"
+                placeholder="admin@fixora.com"
                 className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-10 pr-3 py-2.5 text-sm focus:outline-none focus:border-emerald-500"
               />
             </div>

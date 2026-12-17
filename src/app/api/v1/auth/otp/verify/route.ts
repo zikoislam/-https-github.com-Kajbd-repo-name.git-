@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       update: {},
       create: {
         phone,
-        fullName: fullName || "KaajBD User",
+        fullName: fullName || "Fixora User",
         role,
       },
     });
