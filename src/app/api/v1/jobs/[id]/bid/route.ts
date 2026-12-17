@@ -39,7 +39,6 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
       workerId: auth.userId,
       bidAmountBdt: parsed.data.bidAmountBdt,
       note: parsed.data.note,
-      estimatedTime: parsed.data.estimatedTime,
       status: "pending",
     },
   });

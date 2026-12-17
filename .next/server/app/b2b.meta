@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/b2b/layout,_N_T_/b2b/page,_N_T_/b2b"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/0d1a7c0b6a2937e9a69c50d18036855a9d1705d48b22326b7a937ae11c57f059/$/b2b",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/b2b/page"
+    },
+    "isFallback": false
+  }
+}

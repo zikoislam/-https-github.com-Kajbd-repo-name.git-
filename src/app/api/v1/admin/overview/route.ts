@@ -13,12 +13,11 @@ export async function GET(req: NextRequest) {
     const [totalUsers, pendingKyc, activeSos, recentTransactions, recentUsers] =
       await Promise.all([
         db.user.count(),
-        db.workerVerification.count({ where: { status: "pending" } }),
-        db.sosAlert.count({ where: { isResolved: false } }),
+        db.workerProfile.count({ where: { verificationStatus: "pending" } }),
+        db.sosAlert.count(),
         db.walletTransaction.findMany({
           take: 20,
           orderBy: { createdAt: "desc" },
-          include: { user: { select: { fullName: true, phone: true } } },
         }),
         db.user.findMany({
           take: 20,

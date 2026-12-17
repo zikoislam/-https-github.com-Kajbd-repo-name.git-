@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
 
   const alert = await prisma.sosAlert.create({
     data: {
-      triggeredById: auth.userId,
+      userId: auth.userId,
       jobId: parsed.data.jobId,
       lat: parsed.data.lat,
       lng: parsed.data.lng,
